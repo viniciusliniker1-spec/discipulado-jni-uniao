@@ -13,3 +13,19 @@ export const C = {
   ink: '#141a2e',
   white: '#ffffff',
 };
+
+// Tema escuro do app (reformulação UI/UX)
+export const T = {
+  bg: '#07111F',
+  card: '#10213B',
+  elev: '#172B49',
+  bl: '#245BEA',
+  cy: '#20C7F4',
+  or: '#FF6A1A',
+  text: '#F4F7FB',
+  sub: '#AAB7C8',
+  line: '#223A5E',
+  ok: '#2FD08A',
+  err: '#FF7B7B',
+  mar: '#E5737F',
+};

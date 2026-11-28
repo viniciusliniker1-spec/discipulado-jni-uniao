@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SessaoProvider } from '../src/lib/sessao';
-import { C } from '../src/lib/tema';
+import { T } from '../src/lib/tema';
 
 export default function Layout() {
   return (
@@ -9,13 +9,13 @@ export default function Layout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: C.navy },
-          headerTintColor: C.white,
+          headerStyle: { backgroundColor: '#0B1A2F' },
+          headerTintColor: T.text,
           headerTitleStyle: { fontWeight: '800' },
-          contentStyle: { backgroundColor: C.paper },
+          contentStyle: { backgroundColor: T.bg },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="login" options={{ headerShown: false }} />
       </Stack>
     </SessaoProvider>

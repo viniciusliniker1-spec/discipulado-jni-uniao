@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { ENC } from '../../src/content';
 import { api, notaVazia } from '../../src/lib/api';
 import { Barra, Botao, Carregando, Semanas, estilos } from '../../src/lib/ui';
-import { C } from '../../src/lib/tema';
+import { T } from '../../src/lib/tema';
 
 const CAMPOS: [string, string][] = [
   ['percepcoes', 'O que percebi na vida dele(a)'],
@@ -50,7 +50,7 @@ export default function Discipulo() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }}>
               {ENC.map((e: any) => {
                 const feito = prog[e.n] && prog[e.n].done;
-                return <View key={e.n} style={[estilos.chip, { backgroundColor: feito ? C.ok : '#c9d2ea', borderColor: 'transparent' }]}><Text style={{ color: feito ? C.white : C.navy, fontWeight: '700' }}>{e.n}</Text></View>;
+                return <View key={e.n} style={[estilos.chip, { backgroundColor: feito ? T.ok : T.elev, borderColor: 'transparent' }]}><Text style={{ color: feito ? '#07111F' : T.sub, fontWeight: '700' }}>{e.n}</Text></View>;
               })}
             </View>
             <Text style={[estilos.texto, { marginTop: 10, fontWeight: '700' }]}>Atividade nas últimas 8 semanas</Text>

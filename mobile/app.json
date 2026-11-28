@@ -4,7 +4,7 @@
     "slug": "discipulado-jni",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "scheme": "discipulado",
     "icon": "./assets/icon.png",
     "backgroundColor": "#000000",
@@ -17,6 +17,12 @@
         {
           "faceIDPermission": "Usar biometria para entrar no app."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Escolher sua foto de perfil."
+        }
       ]
     ],
     "android": {
@@ -24,7 +30,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#000000"
-      }
+      },
+      "backgroundColor": "#07111F"
     },
     "experiments": {
       "typedRoutes": false

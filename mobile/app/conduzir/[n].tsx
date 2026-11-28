@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { BLOCOS, ENC, linkVersiculo } from '../../src/content';
-import { C } from '../../src/lib/tema';
+import { T } from '../../src/lib/tema';
 
 function Sec({ t }: { t: string }) {
   return (
@@ -33,7 +33,7 @@ export default function Conduzir() {
   const e: any = ENC[n - 1];
   if (!e) return null;
   const d = e.disc;
-  const cor = (BLOCOS as any)[n] ? (BLOCOS as any)[n][1] : C.cy;
+  const cor = (BLOCOS as any)[n] ? (BLOCOS as any)[n][1] : T.cy;
   const bloco = (BLOCOS as any)[n] ? (BLOCOS as any)[n][0] : '';
   return (
     <>
@@ -51,13 +51,13 @@ export default function Conduzir() {
         <Sec t="Como conduzir" />
         <View style={s.conduzir}>
           <Text style={s.conduzirT}>PASSO A PASSO NA CONVERSA</Text>
-          <Lista itens={d.conduzir} cor={C.bl} />
+          <Lista itens={d.conduzir} cor={T.bl} />
         </View>
 
         <View style={s.dinamica}>
           <Text style={s.dinamicaT}>DINÂMICA: {String(d.dinamica.nome).toUpperCase()}</Text>
           <View style={s.tempo}><Text style={s.tempoT}>⏱ {d.dinamica.tempo}</Text></View>
-          <Lista itens={d.dinamica.passos} cor={C.or} />
+          <Lista itens={d.dinamica.passos} cor={T.or} />
         </View>
 
         <View style={s.vida}>
@@ -96,7 +96,7 @@ export default function Conduzir() {
 
         <View style={s.card}>
           <Text style={s.negrito}>Perguntas para a conversa</Text>
-          <Lista itens={e.perg} cor={C.cy} />
+          <Lista itens={e.perg} cor={T.cy} />
           <View style={s.abrir}>
             <Text style={s.negrito}>Para abrir a conversa:</Text>
             <Text style={s.italico}>{e.abrir}</Text>
@@ -127,46 +127,70 @@ export default function Conduzir() {
 
 const s = StyleSheet.create({
   pilula: { alignSelf: 'flex-start', borderRadius: 99, paddingVertical: 4, paddingHorizontal: 14, marginBottom: 10 },
-  pilulaT: { color: C.white, fontWeight: '800', fontSize: 12 },
-  capa: { backgroundColor: C.navy, borderRadius: 18, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  pilulaTexto: { color: '#07111F', fontWeight: '900', fontSize: 12 },
+  pilulaT: { color: '#07111F', fontWeight: '900', fontSize: 12 },
+  capa: { backgroundColor: T.card, borderRadius: 20, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderColor: T.line },
   capaNum: { fontSize: 56, fontWeight: '900' },
-  capaTitulo: { color: C.white, fontSize: 24, fontWeight: '900', textTransform: 'uppercase' },
-  capaSub: { color: '#c9d2ea', marginTop: 6, lineHeight: 20 },
+  capaTitulo: { color: T.text, fontSize: 22, fontWeight: '900' },
+  capaSub: { color: T.sub, marginTop: 6, lineHeight: 20 },
   sec: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 26, marginBottom: 10 },
-  secChev: { color: C.navy, fontSize: 26, fontWeight: '900', transform: [{ rotate: '-90deg' }], width: 22, textAlign: 'center' },
-  secTitulo: { color: C.navy, fontSize: 21, fontWeight: '900', textTransform: 'uppercase', flex: 1 },
-  texto: { fontSize: 15, lineHeight: 22, color: C.ink },
-  negrito: { fontWeight: '800', color: C.navy, fontSize: 16, marginBottom: 4 },
-  dica: { fontSize: 13, color: C.muted, marginBottom: 8 },
-  italico: { fontStyle: 'italic', fontSize: 15, lineHeight: 22, color: C.ink, marginTop: 4 },
+  secChev: { color: T.cy, fontSize: 26, fontWeight: '900', transform: [{ rotate: '-90deg' }], width: 22, textAlign: 'center' },
+  secTitulo: { color: T.text, fontSize: 19, fontWeight: '900', flex: 1 },
+  card: { backgroundColor: T.card, borderRadius: 18, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: T.line },
+  texto: { fontSize: 15, lineHeight: 23, color: T.text },
+  negrito: { fontWeight: '800', color: T.text, fontSize: 15 },
+  negritoG: { fontWeight: '800', color: T.text, fontSize: 16, lineHeight: 23 },
+  dica: { fontSize: 13, color: T.sub, lineHeight: 19, marginTop: 4 },
+  italico: { fontStyle: 'italic', fontSize: 15, lineHeight: 23, color: T.text, marginTop: 4 },
+  check: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: T.line, backgroundColor: T.elev, marginTop: 8 },
+  checkOn: { backgroundColor: '#0E3550', borderColor: T.cy },
+  caixa: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: T.sub, alignItems: 'center', justifyContent: 'center' },
+  caixaOn: { backgroundColor: T.cy, borderColor: T.cy },
+  visto: { color: '#07111F', fontWeight: '900', fontSize: 14 },
+  radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: T.sub, alignItems: 'center', justifyContent: 'center' },
+  radioPonto: { width: 12, height: 12, borderRadius: 6 },
+  quizOk: { backgroundColor: '#0F3A2A', borderColor: T.ok },
+  quizErro: { backgroundColor: '#3A1A22', borderColor: T.mar },
+  abrir: { backgroundColor: T.elev, borderLeftWidth: 4, borderLeftColor: T.cy, borderRadius: 12, padding: 14, marginTop: 14 },
+  verso: { backgroundColor: T.cy, borderRadius: 99, minHeight: 44, justifyContent: 'center', paddingHorizontal: 18, alignSelf: 'flex-start', marginBottom: 8 },
+  versoOn: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.cy },
+  versoTexto: { color: '#07111F', fontWeight: '900', fontSize: 15 },
+  versoT: { color: '#07111F', fontWeight: '900', fontSize: 15 },
+  obs: { backgroundColor: '#0E2A55', borderLeftWidth: 4, borderLeftColor: T.bl, borderRadius: 12, padding: 14, marginTop: 8 },
+  espirito: { backgroundColor: '#2A1A12', borderWidth: 1, borderColor: '#5A2E14', borderLeftWidth: 6, borderLeftColor: T.or, borderRadius: 18, padding: 16, marginBottom: 12 },
+  espiritoT: { color: T.or, fontWeight: '900', fontSize: 14, marginBottom: 6, letterSpacing: 0.3 },
+  nucleo: { backgroundColor: T.elev, borderLeftWidth: 6, borderLeftColor: T.cy, borderRadius: 18, padding: 18, marginBottom: 12 },
+  nucleoT: { color: T.cy, fontWeight: '900', fontSize: 14, marginBottom: 8 },
+  nucleoP: { color: T.text, fontSize: 17, fontWeight: '600', lineHeight: 26 },
+  naz: { backgroundColor: '#2A1620', borderLeftWidth: 6, borderLeftColor: T.mar, borderRadius: 18, padding: 18, marginBottom: 12 },
+  nazT: { color: T.mar, fontWeight: '900', fontSize: 14, marginBottom: 6 },
+  detalhe: { backgroundColor: T.card, borderWidth: 1, borderStyle: 'dashed', borderColor: T.line, borderRadius: 14, padding: 14, minHeight: 52, justifyContent: 'center', marginBottom: 12 },
+  detalheT: { color: T.cy, fontWeight: '800', fontSize: 15 },
+  area: { borderWidth: 1, borderColor: T.line, borderRadius: 14, padding: 14, minHeight: 110, textAlignVertical: 'top', fontSize: 16, lineHeight: 23, backgroundColor: T.elev, color: T.text, marginTop: 8 },
+  campo: { borderWidth: 1, borderColor: T.line, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, fontSize: 16, backgroundColor: T.elev, color: T.text, marginTop: 4, minHeight: 48 },
+  desafio: { backgroundColor: T.bl, borderRadius: 18, padding: 20, marginBottom: 12 },
+  desafioT: { color: '#CFE0FF', fontWeight: '900', fontSize: 14, marginBottom: 8 },
+  desafioP: { color: '#fff', fontSize: 17, fontWeight: '600', lineHeight: 26 },
+  dia: { minHeight: 46, justifyContent: 'center', paddingHorizontal: 18, borderRadius: 14, borderWidth: 2, borderColor: T.line, backgroundColor: T.elev },
+  diaOn: { backgroundColor: T.bl, borderColor: T.bl },
+  diaT: { fontWeight: '800', color: T.text },
+  fraco: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.line, borderRadius: 14, minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, alignItems: 'center', marginTop: 10 },
+  fracoT: { color: T.text, fontWeight: '700' },
+  concluir: { backgroundColor: T.or, borderRadius: 16, minHeight: 56, justifyContent: 'center', alignItems: 'center', marginTop: 6 },
+  concluirOk: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.ok },
+  concluirT: { color: '#fff', fontWeight: '900', fontSize: 16 },
+  conduzir: { backgroundColor: '#0E2A55', borderLeftWidth: 6, borderLeftColor: T.bl, borderRadius: 18, padding: 18, marginBottom: 12 },
+  conduzirT: { color: '#8FB4FF', fontWeight: '900', fontSize: 14 },
+  dinamica: { backgroundColor: '#2A1A12', borderLeftWidth: 6, borderLeftColor: T.or, borderRadius: 18, padding: 18, marginBottom: 12 },
+  dinamicaT: { color: T.or, fontWeight: '900', fontSize: 14 },
+  tempo: { alignSelf: 'flex-start', backgroundColor: T.or, borderRadius: 99, paddingVertical: 3, paddingHorizontal: 12, marginTop: 8 },
+  tempoT: { color: '#fff', fontWeight: '800', fontSize: 12 },
+  vida: { backgroundColor: '#0C2A36', borderLeftWidth: 6, borderLeftColor: T.cy, borderRadius: 18, padding: 18, marginBottom: 12 },
+  vidaT: { color: T.cy, fontWeight: '900', fontSize: 14, marginBottom: 6 },
   passo: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', marginTop: 12 },
   bola: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  bolaT: { color: C.white, fontWeight: '900', fontSize: 13 },
-  conduzir: { backgroundColor: '#eef4ff', borderLeftWidth: 6, borderLeftColor: C.bl, borderRadius: 16, padding: 18, marginBottom: 12 },
-  conduzirT: { color: C.bl, fontWeight: '900', fontSize: 15 },
-  dinamica: { backgroundColor: '#fff3ea', borderLeftWidth: 6, borderLeftColor: C.or, borderRadius: 16, padding: 18, marginBottom: 12 },
-  dinamicaT: { color: C.or, fontWeight: '900', fontSize: 15 },
-  tempo: { alignSelf: 'flex-start', backgroundColor: C.or, borderRadius: 99, paddingVertical: 3, paddingHorizontal: 12, marginTop: 8 },
-  tempoT: { color: C.white, fontWeight: '800', fontSize: 12 },
-  vida: { backgroundColor: '#e8f9ff', borderLeftWidth: 6, borderLeftColor: C.cy, borderRadius: 16, padding: 18, marginBottom: 12 },
-  vidaT: { color: '#0a86b0', fontWeight: '900', fontSize: 15, marginBottom: 6 },
-  espirito: { backgroundColor: '#fff6e8', borderWidth: 1, borderColor: '#f5d9b5', borderLeftWidth: 6, borderLeftColor: C.or, borderRadius: 16, padding: 16, marginBottom: 12 },
-  espiritoT: { color: C.or, fontWeight: '900', fontSize: 14, marginBottom: 6 },
-  card: { backgroundColor: C.white, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line },
-  verso: { backgroundColor: C.cy, borderRadius: 99, paddingVertical: 10, paddingHorizontal: 16, alignSelf: 'flex-start', marginBottom: 8 },
-  versoT: { color: C.navy, fontWeight: '800', fontSize: 15 },
-  obs: { backgroundColor: '#eef4ff', borderLeftWidth: 4, borderLeftColor: C.bl, borderRadius: 10, padding: 12, marginTop: 8 },
-  nucleo: { backgroundColor: C.navy, borderLeftWidth: 6, borderLeftColor: C.cy, borderRadius: 16, padding: 18, marginBottom: 12 },
-  nucleoT: { color: C.cy, fontWeight: '900', fontSize: 16, marginBottom: 8 },
-  nucleoP: { color: C.white, fontSize: 17, fontWeight: '600', lineHeight: 25 },
-  naz: { backgroundColor: '#f7eeee', borderLeftWidth: 6, borderLeftColor: C.mar, borderRadius: 16, padding: 18, marginBottom: 12 },
-  nazT: { color: C.mar, fontWeight: '900', fontSize: 15, marginBottom: 6 },
-  abrir: { backgroundColor: C.paper, borderLeftWidth: 4, borderLeftColor: C.cy, borderRadius: 10, padding: 12, marginTop: 14 },
-  desafio: { backgroundColor: C.bl, borderRadius: 16, padding: 20, marginBottom: 12 },
-  desafioT: { color: '#cfe0ff', fontWeight: '900', fontSize: 16, marginBottom: 8 },
-  desafioP: { color: C.white, fontSize: 17, fontWeight: '600', lineHeight: 25 },
-  enviar: { backgroundColor: C.bl, borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 12 },
-  enviarT: { color: C.white, fontWeight: '800' },
-  fraco: { backgroundColor: C.white, borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  fracoT: { color: C.navy, fontWeight: '700' },
+  bolaT: { color: '#fff', fontWeight: '900', fontSize: 13 },
+  enviar: { backgroundColor: T.bl, borderRadius: 14, minHeight: 48, justifyContent: 'center', alignItems: 'center', marginTop: 12 },
+  enviarT: { color: '#fff', fontWeight: '800' },
+  titAcordeao: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

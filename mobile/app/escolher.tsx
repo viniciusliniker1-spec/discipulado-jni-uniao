@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { api } from '../src/lib/api';
 import { useSessao } from '../src/lib/sessao';
 import { Botao, estilos } from '../src/lib/ui';
-import { C } from '../src/lib/tema';
+import { T } from '../src/lib/tema';
 
 // Pergunta feita a quem entrou com Google pela primeira vez
 export default function Escolher() {
@@ -58,7 +58,7 @@ export default function Escolher() {
         {!!erro && <Text style={estilos.erro}>{erro}</Text>}
         <Botao texto={enviando ? 'Salvando…' : 'Continuar'} onPress={confirmar} disabled={enviando} />
       </View>
-      <Text style={[estilos.nota, { color: C.muted }]}>Se escolheu o caminho errado, fale com a liderança.</Text>
+      <Text style={[estilos.nota, { color: T.sub }]}>Se escolheu o caminho errado, fale com a liderança.</Text>
     </ScrollView>
   );
 }

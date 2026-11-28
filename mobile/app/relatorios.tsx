@@ -5,7 +5,7 @@ import { api } from '../src/lib/api';
 import { useSessao } from '../src/lib/sessao';
 import { Barra, Carregando, Semanas, estilos } from '../src/lib/ui';
 import { dataBR, statusAtividade } from '../src/lib/status';
-import { C } from '../src/lib/tema';
+import { T } from '../src/lib/tema';
 
 function Linha({ titulo, valor }: { titulo: string; valor: string }) {
   return (

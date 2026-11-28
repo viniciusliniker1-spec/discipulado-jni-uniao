@@ -5,7 +5,7 @@ import { BLOCOS, ENC, linkVersiculo } from '../../src/content';
 import { api } from '../../src/lib/api';
 import { useSessao } from '../../src/lib/sessao';
 import { Carregando } from '../../src/lib/ui';
-import { C } from '../../src/lib/tema';
+import { T } from '../../src/lib/tema';
 
 const VAZIO = () => ({
   bal: [false, false, false], txt: [false, false, false], perg: {} as Record<string, string>,
@@ -31,6 +31,7 @@ export default function Encontro() {
   const { usuario } = useSessao();
   const [e, setE] = useState<any>(null);
   const [aprof, setAprof] = useState(false);
+  const [regAberto, setRegAberto] = useState(false);
   const salvoEm = useRef<any>(null);
   const [status, setStatus] = useState('');
 
@@ -53,7 +54,7 @@ export default function Encontro() {
 
   if (!enc) return null;
   if (!e) return <Carregando />;
-  const cor = (BLOCOS as any)[n] ? (BLOCOS as any)[n][1] : C.cy;
+  const cor = (BLOCOS as any)[n] ? (BLOCOS as any)[n][1] : T.cy;
   const bloco = (BLOCOS as any)[n] ? (BLOCOS as any)[n][0] : '';
 
   const abrirVersiculo = (ref: string, i: number) => {
@@ -98,7 +99,7 @@ export default function Encontro() {
           <View style={{ marginTop: 10 }}>
             {enc.txt.map((ref: string, i: number) => (
               <Pressable key={ref} onPress={() => abrirVersiculo(ref, i)} style={[s.verso, e.txt[i] && s.versoOn]}>
-                <Text style={[s.versoTexto, e.txt[i] && { color: C.white }]}>{e.txt[i] ? '✓ ' : ''}{ref}  <Text style={{ fontSize: 12 }}>NVI ↗</Text></Text>
+                <Text style={[s.versoTexto, e.txt[i] && { color: '#fff' }]}>{e.txt[i] ? '✓ ' : ''}{ref}  <Text style={{ fontSize: 12 }}>NVI ↗</Text></Text>
               </Pressable>
             ))}
           </View>
@@ -131,7 +132,7 @@ export default function Encontro() {
           {enc.perg.map((p: string, i: number) => (
             <View key={i} style={{ marginBottom: 16 }}>
               <Text style={s.negritoG}>{i + 1}. {p}</Text>
-              <TextInput style={s.area} multiline placeholder="Escreva sua resposta…" placeholderTextColor="#9aa3b8"
+              <TextInput style={s.area} multiline placeholder="Escreva sua resposta…" placeholderTextColor={T.sub}
                 value={e.perg[i] || ''} onChangeText={v => mudar({ perg: { ...e.perg, [i]: v } })} />
             </View>
           ))}
@@ -145,7 +146,7 @@ export default function Encontro() {
             return (
               <Pressable key={i} onPress={() => mudar({ quiz: i }, true)}
                 style={[s.check, sel && (certo ? s.quizOk : s.quizErro)]}>
-                <View style={[s.radio, sel && { borderColor: certo ? C.ok : C.mar }]}>{sel && <View style={[s.radioPonto, { backgroundColor: certo ? C.ok : C.mar }]} />}</View>
+                <View style={[s.radio, sel && { borderColor: certo ? T.ok : T.mar }]}>{sel && <View style={[s.radioPonto, { backgroundColor: certo ? T.ok : T.mar }]} />}</View>
                 <Text style={[s.texto, { flex: 1 }]}>{o}</Text>
               </Pressable>
             );
@@ -163,7 +164,7 @@ export default function Encontro() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
             {e.dias.map((d: boolean, i: number) => (
               <Pressable key={i} onPress={() => { const dias = [...e.dias]; dias[i] = !dias[i]; mudar({ dias }, true); }} style={[s.dia, d && s.diaOn]}>
-                <Text style={[s.diaT, d && { color: C.white }]}>Dia {i + 1}</Text>
+                <Text style={[s.diaT, d && { color: '#fff' }]}>Dia {i + 1}</Text>
               </Pressable>
             ))}
           </View>
@@ -171,14 +172,19 @@ export default function Encontro() {
         </View>
 
         <Sec t="Registro do discípulo" />
-        <Text style={s.dica}>Visível só para você e para o seu discipulador.</Text>
-        {e.reg.map((linha: string[], i: number) => (
+        <Pressable onPress={() => setRegAberto(v => !v)} style={s.detalhe} accessibilityRole="button">
+          <View style={s.titAcordeao}>
+            <Text style={s.detalheT}>{regAberto ? '▼' : '▶'} {regAberto ? 'Recolher registro da semana' : 'Abrir registro da semana (5 dias)'}</Text>
+          </View>
+          <Text style={s.dica}>Visível só para você e para o seu discipulador.</Text>
+        </Pressable>
+        {regAberto && e.reg.map((linha: string[], i: number) => (
           <View key={i} style={s.card}>
             <Text style={s.negritoG}>Dia {i + 1}</Text>
             {COLS.map((rotulo, j) => (
               <View key={j} style={{ marginTop: 8 }}>
                 <Text style={s.dica}>{rotulo}</Text>
-                <TextInput style={s.campo} value={linha[j] || ''} onChangeText={v => {
+                <TextInput style={s.campo} value={linha[j] || ''} placeholderTextColor={T.sub} onChangeText={v => {
                   const reg = e.reg.map((r: string[], ri: number) => ri === i ? r.map((c, cj) => cj === j ? v : c) : r);
                   mudar({ reg });
                 }} />
@@ -195,14 +201,14 @@ export default function Encontro() {
         <Sec t="Oração e compromisso" />
         <View style={s.card}>
           <Text style={s.negritoG}>Compromisso combinado</Text>
-          <TextInput style={s.area} multiline placeholder="O que vocês combinaram para esta semana?" placeholderTextColor="#9aa3b8"
+          <TextInput style={s.area} multiline placeholder="O que vocês combinaram para esta semana?" placeholderTextColor={T.sub}
             value={e.comp} onChangeText={v => mudar({ comp: v })} />
         </View>
 
         <Pressable onPress={() => mudar({ done: !e.done }, true)} style={[s.concluir, e.done && s.concluirOk]}>
-          <Text style={[s.concluirT, e.done && { color: C.navy }]}>{e.done ? '✓ Encontro concluído (desfazer)' : 'Marcar encontro como concluído'}</Text>
+          <Text style={[s.concluirT, e.done && { color: T.text }]}>{e.done ? '✓ Encontro concluído (desfazer)' : 'Marcar encontro como concluído'}</Text>
         </Pressable>
-        {!!status && <Text style={[s.dica, { marginTop: 8, color: status.startsWith('Sem') ? C.mar : C.ok }]}>{status}</Text>}
+        {!!status && <Text style={[s.dica, { marginTop: 8, color: status.startsWith('Sem') ? T.mar : T.ok }]}>{status}</Text>}
 
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 18 }}>
           <Pressable style={[s.fraco, { flex: 1 }]} onPress={() => router.replace('/')}><Text style={s.fracoT}>← Início</Text></Pressable>
@@ -213,57 +219,72 @@ export default function Encontro() {
   );
 }
 
-const card = { backgroundColor: C.white, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line } as const;
 const s = StyleSheet.create({
   pilula: { alignSelf: 'flex-start', borderRadius: 99, paddingVertical: 4, paddingHorizontal: 14, marginBottom: 10 },
-  pilulaTexto: { color: C.white, fontWeight: '800', fontSize: 12 },
-  capa: { backgroundColor: C.navy, borderRadius: 18, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  pilulaTexto: { color: '#07111F', fontWeight: '900', fontSize: 12 },
+  pilulaT: { color: '#07111F', fontWeight: '900', fontSize: 12 },
+  capa: { backgroundColor: T.card, borderRadius: 20, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderColor: T.line },
   capaNum: { fontSize: 56, fontWeight: '900' },
-  capaTitulo: { color: C.white, fontSize: 24, fontWeight: '900', textTransform: 'uppercase' },
-  capaSub: { color: '#c9d2ea', marginTop: 6, lineHeight: 20 },
+  capaTitulo: { color: T.text, fontSize: 22, fontWeight: '900' },
+  capaSub: { color: T.sub, marginTop: 6, lineHeight: 20 },
   sec: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 26, marginBottom: 10 },
-  secChev: { color: C.navy, fontSize: 26, fontWeight: '900', transform: [{ rotate: '-90deg' }], width: 22, textAlign: 'center' },
-  secTitulo: { color: C.navy, fontSize: 21, fontWeight: '900', textTransform: 'uppercase', flex: 1 },
-  card,
-  texto: { fontSize: 15, lineHeight: 22, color: C.ink },
-  negrito: { fontWeight: '800', color: C.navy, fontSize: 15 },
-  negritoG: { fontWeight: '800', color: C.ink, fontSize: 16, lineHeight: 23 },
-  dica: { fontSize: 13, color: C.muted, lineHeight: 18, marginTop: 4 },
-  italico: { fontStyle: 'italic', fontSize: 15, lineHeight: 22, color: C.ink, marginTop: 4 },
-  check: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.white, marginTop: 8 },
-  checkOn: { backgroundColor: '#eaf9ff', borderColor: C.cy },
-  caixa: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: '#9aa3b8', alignItems: 'center', justifyContent: 'center' },
-  caixaOn: { backgroundColor: C.bl, borderColor: C.bl },
-  visto: { color: C.white, fontWeight: '900', fontSize: 14 },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: '#9aa3b8', alignItems: 'center', justifyContent: 'center' },
-  radioPonto: { width: 10, height: 10, borderRadius: 5 },
-  quizOk: { backgroundColor: '#e8f7ef', borderColor: C.ok },
-  quizErro: { backgroundColor: '#fbeaea', borderColor: C.mar },
-  abrir: { backgroundColor: C.paper, borderLeftWidth: 4, borderLeftColor: C.cy, borderRadius: 10, padding: 12 },
-  verso: { backgroundColor: C.cy, borderRadius: 99, paddingVertical: 10, paddingHorizontal: 16, alignSelf: 'flex-start', marginBottom: 8 },
-  versoOn: { backgroundColor: C.navy },
-  versoTexto: { color: C.navy, fontWeight: '800', fontSize: 15 },
-  obs: { backgroundColor: '#eef4ff', borderLeftWidth: 4, borderLeftColor: C.bl, borderRadius: 10, padding: 12, marginTop: 8 },
-  espirito: { backgroundColor: '#fff6e8', borderWidth: 1, borderColor: '#f5d9b5', borderLeftWidth: 6, borderLeftColor: C.or, borderRadius: 16, padding: 16, marginBottom: 12 },
-  espiritoT: { color: C.or, fontWeight: '900', fontSize: 15, marginBottom: 6, letterSpacing: 0.3 },
-  nucleo: { backgroundColor: C.navy, borderLeftWidth: 6, borderLeftColor: C.cy, borderRadius: 16, padding: 18, marginBottom: 12 },
-  nucleoT: { color: C.cy, fontWeight: '900', fontSize: 16, marginBottom: 8 },
-  nucleoP: { color: C.white, fontSize: 17, fontWeight: '600', lineHeight: 25 },
-  naz: { backgroundColor: '#f7eeee', borderLeftWidth: 6, borderLeftColor: C.mar, borderRadius: 16, padding: 18, marginBottom: 12 },
-  nazT: { color: C.mar, fontWeight: '900', fontSize: 15, marginBottom: 6 },
-  detalhe: { backgroundColor: C.white, borderWidth: 1, borderStyle: 'dashed', borderColor: C.line, borderRadius: 12, padding: 14 },
-  detalheT: { color: C.bl, fontWeight: '800', fontSize: 15 },
-  area: { borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 12, minHeight: 100, textAlignVertical: 'top', fontSize: 15, backgroundColor: C.white, color: C.ink, marginTop: 8 },
-  campo: { borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12, fontSize: 15, backgroundColor: C.white, color: C.ink, marginTop: 4 },
-  desafio: { backgroundColor: C.bl, borderRadius: 16, padding: 20, marginBottom: 12 },
-  desafioT: { color: '#cfe0ff', fontWeight: '900', fontSize: 16, marginBottom: 8 },
-  desafioP: { color: C.white, fontSize: 17, fontWeight: '600', lineHeight: 25 },
-  dia: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14, borderWidth: 2, borderColor: C.line, backgroundColor: C.white },
-  diaOn: { backgroundColor: C.bl, borderColor: C.bl },
-  diaT: { fontWeight: '800', color: C.navy },
-  fraco: { backgroundColor: C.white, borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', marginTop: 10 },
-  fracoT: { color: C.navy, fontWeight: '700' },
-  concluir: { backgroundColor: C.or, borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 6 },
-  concluirOk: { backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
-  concluirT: { color: C.white, fontWeight: '900', fontSize: 16 },
+  secChev: { color: T.cy, fontSize: 26, fontWeight: '900', transform: [{ rotate: '-90deg' }], width: 22, textAlign: 'center' },
+  secTitulo: { color: T.text, fontSize: 19, fontWeight: '900', flex: 1 },
+  card: { backgroundColor: T.card, borderRadius: 18, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: T.line },
+  texto: { fontSize: 15, lineHeight: 23, color: T.text },
+  negrito: { fontWeight: '800', color: T.text, fontSize: 15 },
+  negritoG: { fontWeight: '800', color: T.text, fontSize: 16, lineHeight: 23 },
+  dica: { fontSize: 13, color: T.sub, lineHeight: 19, marginTop: 4 },
+  italico: { fontStyle: 'italic', fontSize: 15, lineHeight: 23, color: T.text, marginTop: 4 },
+  check: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: T.line, backgroundColor: T.elev, marginTop: 8 },
+  checkOn: { backgroundColor: '#0E3550', borderColor: T.cy },
+  caixa: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: T.sub, alignItems: 'center', justifyContent: 'center' },
+  caixaOn: { backgroundColor: T.cy, borderColor: T.cy },
+  visto: { color: '#07111F', fontWeight: '900', fontSize: 14 },
+  radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: T.sub, alignItems: 'center', justifyContent: 'center' },
+  radioPonto: { width: 12, height: 12, borderRadius: 6 },
+  quizOk: { backgroundColor: '#0F3A2A', borderColor: T.ok },
+  quizErro: { backgroundColor: '#3A1A22', borderColor: T.mar },
+  abrir: { backgroundColor: T.elev, borderLeftWidth: 4, borderLeftColor: T.cy, borderRadius: 12, padding: 14, marginTop: 14 },
+  verso: { backgroundColor: T.cy, borderRadius: 99, minHeight: 44, justifyContent: 'center', paddingHorizontal: 18, alignSelf: 'flex-start', marginBottom: 8 },
+  versoOn: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.cy },
+  versoTexto: { color: '#07111F', fontWeight: '900', fontSize: 15 },
+  versoT: { color: '#07111F', fontWeight: '900', fontSize: 15 },
+  obs: { backgroundColor: '#0E2A55', borderLeftWidth: 4, borderLeftColor: T.bl, borderRadius: 12, padding: 14, marginTop: 8 },
+  espirito: { backgroundColor: '#2A1A12', borderWidth: 1, borderColor: '#5A2E14', borderLeftWidth: 6, borderLeftColor: T.or, borderRadius: 18, padding: 16, marginBottom: 12 },
+  espiritoT: { color: T.or, fontWeight: '900', fontSize: 14, marginBottom: 6, letterSpacing: 0.3 },
+  nucleo: { backgroundColor: T.elev, borderLeftWidth: 6, borderLeftColor: T.cy, borderRadius: 18, padding: 18, marginBottom: 12 },
+  nucleoT: { color: T.cy, fontWeight: '900', fontSize: 14, marginBottom: 8 },
+  nucleoP: { color: T.text, fontSize: 17, fontWeight: '600', lineHeight: 26 },
+  naz: { backgroundColor: '#2A1620', borderLeftWidth: 6, borderLeftColor: T.mar, borderRadius: 18, padding: 18, marginBottom: 12 },
+  nazT: { color: T.mar, fontWeight: '900', fontSize: 14, marginBottom: 6 },
+  detalhe: { backgroundColor: T.card, borderWidth: 1, borderStyle: 'dashed', borderColor: T.line, borderRadius: 14, padding: 14, minHeight: 52, justifyContent: 'center', marginBottom: 12 },
+  detalheT: { color: T.cy, fontWeight: '800', fontSize: 15 },
+  area: { borderWidth: 1, borderColor: T.line, borderRadius: 14, padding: 14, minHeight: 110, textAlignVertical: 'top', fontSize: 16, lineHeight: 23, backgroundColor: T.elev, color: T.text, marginTop: 8 },
+  campo: { borderWidth: 1, borderColor: T.line, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, fontSize: 16, backgroundColor: T.elev, color: T.text, marginTop: 4, minHeight: 48 },
+  desafio: { backgroundColor: T.bl, borderRadius: 18, padding: 20, marginBottom: 12 },
+  desafioT: { color: '#CFE0FF', fontWeight: '900', fontSize: 14, marginBottom: 8 },
+  desafioP: { color: '#fff', fontSize: 17, fontWeight: '600', lineHeight: 26 },
+  dia: { minHeight: 46, justifyContent: 'center', paddingHorizontal: 18, borderRadius: 14, borderWidth: 2, borderColor: T.line, backgroundColor: T.elev },
+  diaOn: { backgroundColor: T.bl, borderColor: T.bl },
+  diaT: { fontWeight: '800', color: T.text },
+  fraco: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.line, borderRadius: 14, minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, alignItems: 'center', marginTop: 10 },
+  fracoT: { color: T.text, fontWeight: '700' },
+  concluir: { backgroundColor: T.or, borderRadius: 16, minHeight: 56, justifyContent: 'center', alignItems: 'center', marginTop: 6 },
+  concluirOk: { backgroundColor: T.elev, borderWidth: 1, borderColor: T.ok },
+  concluirT: { color: '#fff', fontWeight: '900', fontSize: 16 },
+  conduzir: { backgroundColor: '#0E2A55', borderLeftWidth: 6, borderLeftColor: T.bl, borderRadius: 18, padding: 18, marginBottom: 12 },
+  conduzirT: { color: '#8FB4FF', fontWeight: '900', fontSize: 14 },
+  dinamica: { backgroundColor: '#2A1A12', borderLeftWidth: 6, borderLeftColor: T.or, borderRadius: 18, padding: 18, marginBottom: 12 },
+  dinamicaT: { color: T.or, fontWeight: '900', fontSize: 14 },
+  tempo: { alignSelf: 'flex-start', backgroundColor: T.or, borderRadius: 99, paddingVertical: 3, paddingHorizontal: 12, marginTop: 8 },
+  tempoT: { color: '#fff', fontWeight: '800', fontSize: 12 },
+  vida: { backgroundColor: '#0C2A36', borderLeftWidth: 6, borderLeftColor: T.cy, borderRadius: 18, padding: 18, marginBottom: 12 },
+  vidaT: { color: T.cy, fontWeight: '900', fontSize: 14, marginBottom: 6 },
+  passo: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', marginTop: 12 },
+  bola: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  bolaT: { color: '#fff', fontWeight: '900', fontSize: 13 },
+  enviar: { backgroundColor: T.bl, borderRadius: 14, minHeight: 48, justifyContent: 'center', alignItems: 'center', marginTop: 12 },
+  enviarT: { color: '#fff', fontWeight: '800' },
+  titAcordeao: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

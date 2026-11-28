@@ -2,7 +2,7 @@ import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { AREAS } from '../src/content';
 import { estilos } from '../src/lib/ui';
-import { C } from '../src/lib/tema';
+import { T } from '../src/lib/tema';
 
 const ENCAMINHAMENTOS = [
   'Em risco de violência, abuso, automutilação, ideação suicida ou ameaça, envolva imediatamente a liderança responsável e os serviços competentes.',
@@ -22,8 +22,8 @@ export default function Avaliacao() {
           <Text style={[estilos.texto, { marginTop: 6 }]}>Próximo cuidado: {a[2]}</Text>
         </View>
       ))}
-      <View style={[estilos.card, { borderColor: C.mar }]}>
-        <Text style={[estilos.subtitulo, { marginTop: 0, color: C.mar }]}>Encaminhamentos</Text>
+      <View style={[estilos.card, { borderColor: T.mar }]}>
+        <Text style={[estilos.subtitulo, { marginTop: 0, color: T.mar }]}>Encaminhamentos</Text>
         {ENCAMINHAMENTOS.map((t, i) => <Text key={i} style={[estilos.texto, { marginTop: 6 }]}>• {t}</Text>)}
       </View>
     </ScrollView>
