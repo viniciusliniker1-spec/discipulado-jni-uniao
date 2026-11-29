@@ -19,7 +19,7 @@ export default function Jornada() {
   if (!caps.curso) {
     return (
       <View style={{ flex: 1, backgroundColor: T.bg, justifyContent: 'center' }}>
-        <Vazio icone="🧭" titulo="Jornada do discípulo" texto="Esta área mostra o progresso de quem faz os 10 encontros. Para acompanhar seus discípulos, use a aba Início." />
+        <Vazio icone="bussolaN" titulo="Jornada do discípulo" texto="Esta área mostra o progresso de quem faz os 10 encontros. Para acompanhar seus discípulos, use a aba Início." />
       </View>
     );
   }

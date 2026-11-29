@@ -1,4 +1,5 @@
 import React from 'react';
+import { Ico } from './icones';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { T } from './tema';
 
@@ -36,7 +37,7 @@ export function Carregando() {
 export function Vazio({ icone, titulo, texto }: { icone: string; titulo: string; texto: string }) {
   return (
     <View style={{ alignItems: 'center', padding: 24 }}>
-      <Text style={{ fontSize: 36 }}>{icone}</Text>
+      <Ico n={icone} size={56} />
       <Text style={[estilos.texto, { fontWeight: '800', marginTop: 8, textAlign: 'center' }]}>{titulo}</Text>
       <Text style={[estilos.nota, { textAlign: 'center', marginTop: 4 }]}>{texto}</Text>
     </View>

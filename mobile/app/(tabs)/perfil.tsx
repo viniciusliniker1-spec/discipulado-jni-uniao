@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ENC } from '../../src/content';
+import { Ico } from '../../src/lib/icones';
 import { api } from '../../src/lib/api';
 import { BarraAnimada } from '../../src/lib/anim';
 import { escolherAvatar, lerAvatar, removerAvatar } from '../../src/lib/avatar';
@@ -16,7 +17,7 @@ const PAPEL: Record<string, string> = { aluno: 'Discípulo da JNI', discipulador
 function Item({ i, t, d, onPress, cor }: { i: string; t: string; d?: string; onPress: () => void; cor?: string }) {
   return (
     <Pressable onPress={onPress} style={s.item} accessibilityRole="button">
-      <Text style={{ fontSize: 22, width: 30, textAlign: 'center' }}>{i}</Text>
+      <View style={{ width: 34, alignItems: 'center' }}><Ico n={i} size={28} /></View>
       <View style={{ flex: 1 }}>
         <Text style={[s.itemT, cor ? { color: cor } : null]}>{t}</Text>
         {!!d && <Text style={estilos.nota}>{d}</Text>}
@@ -70,7 +71,7 @@ export default function Perfil() {
       <View style={{ alignItems: 'center' }}>
         <Pressable onPress={trocarFoto} accessibilityLabel="Trocar foto de perfil">
           <AvatarView nome={usuario.nome} uri={foto} tamanho={104} />
-          <View style={s.editar}><Text style={{ fontSize: 14 }}>📷</Text></View>
+          <View style={s.editar}><Ico n="camera" size={16} /></View>
         </Pressable>
         <Text style={s.nome}>{usuario.nome}</Text>
         <Text style={s.papel}>{PAPEL[papel] || 'JNI União'}</Text>
@@ -97,8 +98,8 @@ export default function Perfil() {
 
       <Text style={s.secao}>Minha conta</Text>
       <View style={s.lista}>
-        {caps.curso && <Item i="🧭" t="Meu histórico" d="Encontros concluídos e dias praticados" onPress={() => router.push('/jornada')} />}
-        <Item i="🙏" t="Pedidos de oração" d="Anotações guardadas neste aparelho" onPress={() => router.push('/oracao')} />
+        {caps.curso && <Item i="bussolaN" t="Meu histórico" d="Encontros concluídos e dias praticados" onPress={() => router.push('/jornada')} />}
+        <Item i="oracao" t="Pedidos de oração" d="Anotações guardadas neste aparelho" onPress={() => router.push('/oracao')} />
         <Item i="🔐" t="Entrar com biometria" d={bio ? 'Ativado neste aparelho' : 'Desativado'} onPress={biometria} />
       </View>
 

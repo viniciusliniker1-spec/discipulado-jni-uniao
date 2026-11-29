@@ -27,7 +27,7 @@ export default function Oracao() {
           <Botao texto="Adicionar pedido" disabled={!texto.trim()} onPress={() => { gravar([{ id: String(Date.now()), texto: texto.trim(), ok: false }, ...lista]); setTexto(''); }} />
           <Text style={[estilos.nota, { marginTop: 8 }]}>Guardado só neste aparelho. Ninguém mais vê.</Text>
         </View>
-        {lista.length === 0 && <Vazio icone="🙏" titulo="Nenhum pedido ainda" texto="Quando você adicionar, ele aparece aqui para marcar como respondido." />}
+        {lista.length === 0 && <Vazio icone="oracao" titulo="Nenhum pedido ainda" texto="Quando você adicionar, ele aparece aqui para marcar como respondido." />}
         {lista.map(p => (
           <View key={p.id} style={[estilos.card, p.ok && { borderColor: T.ok }]}>
             <Text style={[estilos.texto, p.ok && { opacity: 0.7, textDecorationLine: 'line-through' }]}>{p.texto}</Text>

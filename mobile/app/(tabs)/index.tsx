@@ -8,6 +8,7 @@ import { lerAvatar } from '../../src/lib/avatar';
 import { AvatarView } from '../../src/lib/avatarview';
 import { useSessao } from '../../src/lib/sessao';
 import { T } from '../../src/lib/tema';
+import { Ico } from '../../src/lib/icones';
 import { Barra, Botao, Carregando, Semanas, Vazio, estilos } from '../../src/lib/ui';
 
 const NOMES_MODO: Record<string, string> = { aluno: 'Discípulo', discipulador: 'Discipulador', admin: 'Admin' };
@@ -115,7 +116,7 @@ function HomeAluno() {
         {atual ? (
           <Pulso>
             <Pressable onPress={() => router.push('/encontro/' + atual.n)} style={s.cta} accessibilityRole="button">
-              <View style={s.ctaIcone}><Text style={{ fontSize: 22 }}>▶</Text></View>
+              <View style={s.ctaIcone}><Ico n="play" size={34} /></View>
               <View style={{ flex: 1 }}>
                 <Text style={s.ctaT}>{emAndamento ? 'Continuar de onde parou' : 'Começar encontro'}</Text>
                 <Text style={s.ctaS} numberOfLines={2}>Encontro {atual.n} · {atual.t}</Text>
@@ -138,7 +139,7 @@ function HomeAluno() {
       {proximo && (
         <Aparece atraso={220}>
           <Pressable onPress={() => router.push('/encontro/' + proximo.n)} style={s.linhaCard}>
-            <Text style={{ fontSize: 22 }}>📅</Text>
+            <Ico n="data" size={34} />
             <View style={{ flex: 1 }}>
               <Text style={s.linhaT}>Próximo encontro</Text>
               <Text style={estilos.nota} numberOfLines={1}>{proximo.n}. {proximo.t}</Text>
@@ -152,13 +153,13 @@ function HomeAluno() {
       <Aparece atraso={280}>
         <View style={s.grade}>
           {[
-            { i: '📖', t: 'Bíblia', f: () => Linking.openURL('https://www.bible.com/bible/129/JHN.1') },
-            { i: '🙏', t: 'Oração', f: () => router.push('/oracao') },
-            { i: '👥', t: 'Comunidade', f: () => router.push('/comunidade') },
-            { i: '⏱', t: 'Ritmo', f: () => router.push('/ritmo') },
+            { i: 'biblia', t: 'Bíblia', f: () => Linking.openURL('https://www.bible.com/bible/129/JHN.1') },
+            { i: 'oracao', t: 'Oração', f: () => router.push('/oracao') },
+            { i: 'comunidade', t: 'Comunidade', f: () => router.push('/comunidade') },
+            { i: 'ritmo', t: 'Ritmo', f: () => router.push('/ritmo') },
           ].map(a => (
             <Pressable key={a.t} onPress={a.f} style={s.rapido} accessibilityRole="button">
-              <Text style={{ fontSize: 24 }}>{a.i}</Text>
+              <Ico n={a.i} size={38} />
               <Text style={s.rapidoT} numberOfLines={1}>{a.t}</Text>
             </Pressable>
           ))}
@@ -172,7 +173,7 @@ function HomeAluno() {
         {!discipulador && <Text style={estilos.nota}>A liderança fará essa indicação.</Text>}
       </View>
       <Pressable onPress={() => router.push('/depois')} style={s.linhaCard}>
-        <Text style={{ fontSize: 22 }}>🌱</Text>
+        <Ico n="broto" size={34} />
         <View style={{ flex: 1 }}><Text style={s.linhaT}>Depois do décimo</Text><Text style={estilos.nota}>Os próximos passos da sua caminhada</Text></View>
         <Text style={s.seta}>›</Text>
       </Pressable>
@@ -231,7 +232,7 @@ function HomeDiscipulador() {
       </View>
       <Text style={s.secao}>Progresso dos meus discípulos</Text>
       {lista === null && <Carregando />}
-      {lista && lista.length === 0 && <Vazio icone="🌱" titulo="Nenhum discípulo ainda" texto="A liderança faz a designação e eles aparecem aqui." />}
+      {lista && lista.length === 0 && <Vazio icone="broto" titulo="Nenhum discípulo ainda" texto="A liderança faz a designação e eles aparecem aqui." />}
       {lista && lista.map(d => <CartaoDiscipulo key={d.id} d={d} />)}
     </>
   );
@@ -287,7 +288,7 @@ function PainelAdmin() {
       <Text style={s.secao}>Designações</Text>
       <Text style={[estilos.nota, { marginBottom: 8 }]}>Toque em um discípulo para designar o discipulador. Respostas e registro não aparecem aqui.</Text>
       {usuarios === null && <Carregando />}
-      {usuarios && usuarios.filter((u: any) => u.papel === 'aluno').length === 0 && <Vazio icone="👥" titulo="Nenhum discípulo cadastrado" texto="Quando alguém criar conta, aparece aqui." />}
+      {usuarios && usuarios.filter((u: any) => u.papel === 'aluno').length === 0 && <Vazio icone="comunidade" titulo="Nenhum discípulo cadastrado" texto="Quando alguém criar conta, aparece aqui." />}
       {usuarios && usuarios.filter((u: any) => u.papel === 'aluno').map((u: any) => {
         const disc = usuarios.find((x: any) => x.id === u.discipuladorId);
         return (

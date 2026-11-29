@@ -2,13 +2,14 @@ import React from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Aparece } from '../../src/lib/anim';
 import { T } from '../../src/lib/tema';
+import { Ico } from '../../src/lib/icones';
 import { estilos } from '../../src/lib/ui';
 
 const BLOCOS = [
-  { i: '📣', t: 'Comunicados', d: 'Avisos da liderança para a JNI União.' },
-  { i: '🗓', t: 'Programação', d: 'Encontros, cultos e acampamentos.' },
-  { i: '👥', t: 'Grupos', d: 'Células e grupos de discipulado.' },
-  { i: '📷', t: 'Fotos dos eventos', d: 'Momentos reais da nossa comunhão.' },
+  { i: 'aviso', t: 'Comunicados', d: 'Avisos da liderança para a JNI União.' },
+  { i: 'agenda', t: 'Programação', d: 'Encontros, cultos e acampamentos.' },
+  { i: 'comunidade', t: 'Grupos', d: 'Células e grupos de discipulado.' },
+  { i: 'camerafoto', t: 'Fotos dos eventos', d: 'Momentos reais da nossa comunhão.' },
 ];
 
 // Área preparada para receber conteúdo da liderança; sem dados inventados.
@@ -39,7 +40,7 @@ export default function Comunidade() {
       {BLOCOS.map((b, i) => (
         <Aparece key={b.t} atraso={160 + i * 60}>
           <View style={s.bloco}>
-            <View style={s.blocoIcone}><Text style={{ fontSize: 22 }}>{b.i}</Text></View>
+            <View style={s.blocoIcone}><Ico n={b.i} size={30} /></View>
             <View style={{ flex: 1 }}>
               <Text style={s.blocoT}>{b.t}</Text>
               <Text style={estilos.nota}>{b.d}</Text>
